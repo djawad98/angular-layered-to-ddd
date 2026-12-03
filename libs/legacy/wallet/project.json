@@ -1,0 +1,10 @@
+{
+  "name": "legacy-wallet",
+  "root": "libs/legacy/wallet",
+  "sourceRoot": "libs/legacy/wallet/src",
+  "projectType": "library",
+  "tags": [
+    "scope:legacy",
+    "type:legacy"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "wallet-feature-balance",
+  "root": "libs/wallet/feature-balance",
+  "sourceRoot": "libs/wallet/feature-balance/src",
+  "projectType": "library",
+  "tags": [
+    "scope:wallet",
+    "type:feature"
+  ]
+}

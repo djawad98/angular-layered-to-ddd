@@ -1,0 +1,39 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "experimentalDecorators": true,
+    "skipLibCheck": true,
+    "outDir": "dist",
+    "rootDir": ".",
+    "baseUrl": ".",
+    "lib": [
+      "ES2022",
+      "DOM"
+    ],
+    "paths": {
+      "#wallet/domain": [
+        "libs/wallet/domain/src/index.ts"
+      ],
+      "#wallet/infrastructure": [
+        "libs/wallet/domain/src/infrastructure/index.ts"
+      ],
+      "#wallet/balance": [
+        "libs/wallet/feature-balance/src/index.ts"
+      ],
+      "#wallet/withdraw": [
+        "libs/wallet/feature-withdraw/src/index.ts"
+      ]
+    }
+  },
+  "angularCompilerOptions": {
+    "strictTemplates": true,
+    "strictInjectionParameters": true
+  },
+  "include": [
+    "libs/**/*.ts",
+    "apps/**/*.ts"
+  ]
+}

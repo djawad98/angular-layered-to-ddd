@@ -1,0 +1,32 @@
+{
+  "name": "layered-to-ddd",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "ngc -p tsconfig.json",
+    "test": "npm run build && node --test tests/*.test.mjs && node scripts/check-boundaries.mjs",
+    "demo": "npm run build && node dist/apps/demo/src/main.js",
+    "check": "NX_DAEMON=false nx run demo:check"
+  },
+  "imports": {
+    "#wallet/domain": "./dist/libs/wallet/domain/src/index.js",
+    "#wallet/infrastructure": "./dist/libs/wallet/domain/src/infrastructure/index.js",
+    "#wallet/balance": "./dist/libs/wallet/feature-balance/src/index.js",
+    "#wallet/withdraw": "./dist/libs/wallet/feature-withdraw/src/index.js"
+  },
+  "dependencies": {
+    "@angular/common": "^20.3.0",
+    "@angular/compiler": "^20.3.0",
+    "@angular/core": "^20.3.0",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@angular/compiler-cli": "^20.3.0",
+    "nx": "^24.1.0",
+    "typescript": "~5.9.3"
+  }
+}

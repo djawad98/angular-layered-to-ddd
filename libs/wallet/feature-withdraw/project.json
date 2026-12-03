@@ -1,0 +1,10 @@
+{
+  "name": "wallet-feature-withdraw",
+  "root": "libs/wallet/feature-withdraw",
+  "sourceRoot": "libs/wallet/feature-withdraw/src",
+  "projectType": "library",
+  "tags": [
+    "scope:wallet",
+    "type:feature"
+  ]
+}

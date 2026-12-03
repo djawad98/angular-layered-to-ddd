@@ -1,0 +1,10 @@
+{
+  "name": "wallet-domain",
+  "root": "libs/wallet/domain",
+  "sourceRoot": "libs/wallet/domain/src",
+  "projectType": "library",
+  "tags": [
+    "scope:wallet",
+    "type:domain"
+  ]
+}
