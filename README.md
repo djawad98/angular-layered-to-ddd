@@ -8,10 +8,11 @@ Architecture consist of many layers from Api layer through UI layer. In some fea
 
 ```mermaid
 flowchart TB
-  Screen[Wallet screen] --> Service[Shared service]
-  Service --> Rules[Withdrawal rules]
-  Service --> API[API requests]
-  Service --> Format[DTO parsing and formatting]
+  Screen[Wallet screen Page] --> ServiceUI[UI Service]
+  ServiceUI --> adapter[Adapter Service]
+  adapter --> cache[Cache service]
+  cache --> Format[DTO parsing and formatting]
+  Format --> API[API Service]
 ```
 
 ## After: one boundary/domain per feature
