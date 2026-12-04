@@ -1,20 +1,20 @@
 # From Layered Architecture to Domain-Driven Design
 
-A small Angular/Nx reconstruction of the architecture refactor in my portfolio. Two wallet features—**balance** and **withdrawal**—show how to stop API details and business rules spreading through screens. Original demo code; no company source or production APIs.
+A small Angular/Nx reconstruction of the architecture refactor. In this repo we consider a crypto exchange app that has a wallet management feature.
 
-## Before: horizontal folders
+## Before: Too many Layers
 
-[`LayeredWalletScreen`](libs/legacy/wallet/src/layered-wallet.ts) is a compact, runnable example of the old organization. A screen-facing service reads transport fields, checks withdrawal rules, submits requests, and formats the result.
+Architecture consist of many layers from Api layer through UI layer. In some features some layers would just hand over the data with no changes but, developer has to implement them. This increases time to deliver of product and also boilerplate code. 
 
 ```mermaid
-flowchart LR
+flowchart TB
   Screen[Wallet screen] --> Service[Shared service]
   Service --> Rules[Withdrawal rules]
   Service --> API[API requests]
   Service --> Format[DTO parsing and formatting]
 ```
 
-## After: one wallet boundary
+## After: one boundary/domain per feature
 
 Layers still exist, but live **inside the domain**. Features consume its public facade API; they cannot import infrastructure. The composition root selects the gateway implementation.
 
