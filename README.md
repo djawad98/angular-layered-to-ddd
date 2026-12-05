@@ -91,3 +91,7 @@ No website setup is required. The CLI and components use the same facade; a host
 The mock API confirms balances and deduplicates request references. Failures preserve confirmed state; overlapping submissions are rejected. Authentication, persistence, and real payment processing are outside this demo.
 
 Reference: [Implementing your Strategic Design with Angular and Nx](https://www.angulararchitects.io/blog/sustainable-angular-architectures-2/). Its examples use older Nx tooling; run this repo with the commands above.
+
+## License
+
+[MIT](LICENSE).
