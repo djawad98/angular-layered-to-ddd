@@ -19,17 +19,29 @@ flowchart TB
 
 ## After: one boundary/domain per feature
 
-Layers still exist, but live **inside the domain**. Features consume its public facade API; they cannot import infrastructure. The composition root selects the gateway implementation.
+Layers still exist, but live **inside the domain**. Outside consumers use its public API.
 
-<img width="1460" height="880" alt="Untitled" src="https://github.com/user-attachments/assets/0e4aec1d-a538-47df-b42d-1dd43c80ebc8" />
+<img width="1460" height="880" alt="DDD" src="https://github.com/user-attachments/assets/0e4aec1d-a538-47df-b42d-1dd43c80ebc8" />
 
 
-Each domain owns its features, state, rules, and API mapping. This matches the [portfolio diagram](https://djawadg.ir/work/architecture-refactor/): Market and Identity are example domain boundaries; only Wallet is implemented in this repo. Infrastructure appears alongside the domain layers; the layout does not imply an entity-to-infrastructure dependency.
+Each domain owns its features, state, rules, and API mapping. This matches the [portfolio diagram](https://djawadg.ir/work/architecture-refactor/): Market and Identity are example domain boundaries; only Wallet is implemented in this repo.
 
-- **Application:** Angular DI and RxJS state coordinate loading, errors, and submissions.
-- **Entities:** framework-free, immutable wallet values and withdrawal rules use integer cents.
-- **Infrastructure:** validates unknown API responses and maps transport fields into domain objects—the anti-corruption layer.
-- **Features:** standalone Angular balance/withdrawal components contain presentation concerns. Decimal input is parsed without floating-point multiplication.
+These are entities of each domain:
+
+- **Application:** State management happens here; Can be implemented with Flux pattern using RxJs. State coordinate loading, errors, and submissions.
+- **Entities:** Holds business logic. It is framework-angostic. Models, interfaces of both the domain and backend are kept here with their mapping function.
+- **Infrastructure:** validates API responses and maps transport fields into domain objects—the anti-corruption layer. It is the back-end-facing side of the domain.
+- **Feature components:** standalone components that fulfill a domain task (eg. Deposit crypto, widthraw crypto, wallet List).
+- **UI components:** Dummy components that are not aware of their usage context (eg. Wallet picker, Wallet card,...).
+
+### Rules
+
+<img width="1460" height="880" alt="Wallet domain" src="https://github.com/user-attachments/assets/c4b32008-cd8f-492f-b75f-1c5d5e0f5aa0" />
+
+As shown in the diagram above:
+- A domain has only one entry point (api) and one outgoing point (infra/data layer). So an outsider entity (like an app or a domain) can not directly access a domain entity.
+- Features, UIs and Logic can be exposed through public API.
+- Developer can use features and UIs. inside each other; Also Each feature can Use another feature or a UI can extend another UI.
 
 ## How this maps to the article
 
