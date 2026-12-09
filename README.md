@@ -1,4 +1,4 @@
-# From Layered Architecture to Domain-Driven Design
+# From Cluttered Architecture to Domain-Driven Design
 
 A small Angular/Nx reconstruction of the architecture refactor. In this repo we consider a crypto exchange app that has a wallet management feature.
 
