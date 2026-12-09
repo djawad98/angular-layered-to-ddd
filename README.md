@@ -43,7 +43,7 @@ As shown in the diagram above:
 - Features, UIs and Logic can be exposed through public API.
 - Developer can use features and UIs. inside each other; Also Each feature can Use another feature or a UI can extend another UI.
 
-* These entities are baseline; feel free to add any layer perior to Application layer, like cache, sanitization and so on.
+** These entities are baseline; feel free to add any layer perior to Application layer, like cache, sanitization and so on.
 
 ## How this maps to the article
 
