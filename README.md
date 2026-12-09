@@ -4,7 +4,7 @@ A small Angular/Nx reconstruction of the architecture refactor. In this repo we 
 
 Based on Manfred Steyer’s [Implementing your Strategic Design with Angular and Nx](https://www.angulararchitects.io/blog/sustainable-angular-architectures-2/).
 
-## Before: Too many Layers
+## Before: Flat-layerd Architecture
 
 Architecture consist of many layers from Api layer through UI layer. In some features some layers would just hand over the data with no changes but, developer has to implement them. This increases time to deliver of product and also boilerplate code. 
 
