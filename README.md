@@ -21,31 +21,8 @@ flowchart TB
 
 Layers still exist, but live **inside the domain**. Features consume its public facade API; they cannot import infrastructure. The composition root selects the gateway implementation.
 
-```mermaid
-flowchart TB
-  subgraph Examples["EXAMPLE DOMAINS"]
-    direction LR
-    Wallet[Wallet] ~~~ Market[Market] ~~~ Identity[Identity]
-  end
-  Wallet --> Features
-  subgraph Expanded["Wallet domain · EXPANDED"]
-    direction TB
-    Features["Features · Balance · Withdraw"]
-    Application["Application · WalletFacade"]
-    Entities["Entities · Wallet · Withdrawal"]
-    Infrastructure["Infrastructure · API client · DTO mappers"]
-    Features --> Application --> Entities
-    Entities ~~~ Infrastructure
-  end
-  classDef selected fill:#2a361b,stroke:#d5f56b,color:#d5f56b
-  classDef domain fill:#1a2214,stroke:#465a31,color:#aebb9c
-  classDef layer fill:#222e19,stroke:#465e30,color:#e2ebd6
-  class Wallet selected
-  class Market,Identity domain
-  class Features,Application,Entities,Infrastructure layer
-  style Examples fill:transparent,stroke:transparent
-  style Expanded fill:#192314,stroke:#719044,color:#d5f56b
-```
+<img width="1460" height="880" alt="Untitled" src="https://github.com/user-attachments/assets/0e4aec1d-a538-47df-b42d-1dd43c80ebc8" />
+
 
 Each domain owns its features, state, rules, and API mapping. This matches the [portfolio diagram](https://djawadg.ir/work/architecture-refactor/): Market and Identity are example domain boundaries; only Wallet is implemented in this repo. Infrastructure appears alongside the domain layers; the layout does not imply an entity-to-infrastructure dependency.
 
