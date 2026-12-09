@@ -21,7 +21,7 @@ flowchart TB
 
 Layers still exist, but live **inside the domain**. Outside consumers use its public API.
 
-<img width="1460" height="880" alt="DDD" src="https://github.com/user-attachments/assets/0e4aec1d-a538-47df-b42d-1dd43c80ebc8" />
+<img width="1455" height="880" alt="DDD" src="https://github.com/user-attachments/assets/bf1bccea-babd-4f57-8ff1-f0b90dbfa84c" />
 
 
 Each domain owns its features, state, rules, and API mapping. This matches the [portfolio diagram](https://djawadg.ir/work/architecture-refactor/): Market and Identity are example domain boundaries; only Wallet is implemented in this repo.
@@ -29,14 +29,15 @@ Each domain owns its features, state, rules, and API mapping. This matches the [
 These are entities of each domain:
 
 - **Application:** State management happens here; Can be implemented with Flux pattern using RxJs. State coordinate loading, errors, and submissions.
-- **Entities:** Holds business logic. It is framework-angostic. Models, interfaces of both the domain and backend are kept here with their mapping function.
+- **Business logic:** Holds business logic. It is framework-angostic. Models, interfaces of both the domain and backend are kept here with their mapping function.
 - **Infrastructure:** validates API responses and maps transport fields into domain objects—the anti-corruption layer. It is the back-end-facing side of the domain.
 - **Feature components:** standalone components that fulfill a domain task (eg. Deposit crypto, widthraw crypto, wallet List).
 - **UI components:** Dummy components that are not aware of their usage context (eg. Wallet picker, Wallet card,...).
 
 ### Rules
 
-<img width="1460" height="880" alt="Wallet domain" src="https://github.com/user-attachments/assets/c4b32008-cd8f-492f-b75f-1c5d5e0f5aa0" />
+<img width="1628" height="880" alt="DDD (1)" src="https://github.com/user-attachments/assets/238b934b-3170-4974-8178-c0195904a61e" />
+
 
 As shown in the diagram above:
 - A domain has only one entry point (api) and one outgoing point (infra/data layer). So an outsider entity (like an app or a domain) can not directly access a domain entity.
